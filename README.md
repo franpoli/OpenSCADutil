@@ -13,7 +13,7 @@ If you are looking for the official OpenSCAD git repository, please visit
 
 Description: OpenSCAD Reusable Modules and Function Library
 
-Updated: 2026-12-18T17:15:16+01:00 (uncommitted)
+Updated: 2026-12-18T17:26:24+01:00 (uncommitted)
 
 [Project Directory](./libraries/extra)
 

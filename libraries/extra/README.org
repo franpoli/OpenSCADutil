@@ -629,7 +629,7 @@ Parameters:
 #+end_src
 
 #+NAME: Converting Degrees to Radians
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Converting Degrees to Radians code>>
   echo("Angle in degrees:", angle_deg);
@@ -663,7 +663,7 @@ Parameters:
 #+end_src
 
 #+NAME: Converting Radians to Degrees
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Converting Radians to Degrees code>>
   echo("Angle in radians:", angle_rad);
@@ -705,7 +705,7 @@ Parameters:
 #+end_src
 
 #+NAME: One- or two-dimensional vectors into a three-dimensional vectors
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<One- or two-dimensional vectors into a three-dimensional vectors code>>
   for (vector = vectors) {
@@ -742,7 +742,7 @@ Parameters:
 #+end_src
 
 #+NAME: Calculate the unit vector
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Calculate the unit vector code>>
   echo("vector", v);
@@ -778,7 +778,7 @@ Parameters:
 #+end_src
 
 #+NAME: Calculate the vector addition
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Calculate the vector addition code>>
   echo("Displacement vector", v);
@@ -1038,7 +1038,7 @@ Parameters:
 #+end_src
 
 #+NAME: Slope and perpendicular slope
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Slope and perpendicular slope code>>
   echo("slope", slope);
@@ -1112,7 +1112,7 @@ Parameters:
 #+end_src
 
 #+NAME: Test XOR
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Test XOR code>>
   // Print results
@@ -1143,7 +1143,7 @@ Parameters:
 #+end_src
 
 #+NAME: Test reduce XOR
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Test reduce XOR code>>
   for (test = test_reduce_xor()) {
@@ -1181,7 +1181,7 @@ Parameters:
 #+end_src
 
 #+NAME: Integer to binary
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Integer to binary code>>
   // Execute tests
@@ -1218,7 +1218,7 @@ Parameters:
 #+end_src
 
 #+NAME: Binary to integer
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<Binary to integer code>>
   // Execute tests
@@ -1255,7 +1255,7 @@ Parameters:
 #+end_src
 
 #+NAME: String to number
-#+begin_src bash :results output :exports results :noweb yes
+#+begin_src bash :results output :exports both :noweb yes
   openscad -o - --export-format echo - <<'EOF'
   <<String to number code>>
   // Test the to_number function with each case
