@@ -620,25 +620,24 @@ Parameters:
 
 - ~deg~: the angle in degrees
 
-#+NAME: Converting Degrees to Radians
-#+begin_src scad :file ./demo/converting_degrees_to_radians.echo :tangle ./demo/converting_degrees_to_radians.scad :results file :exports both
+#+NAME: Converting Degrees to Radians code
+#+begin_src scad :eval no :exports code
   use <extra.scad>
 
   angle_deg = 45;
   angle_rad = deg_to_rad(angle_deg);
+#+end_src
 
+#+NAME: Converting Degrees to Radians
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Converting Degrees to Radians code>>
   echo("Angle in degrees:", angle_deg);
   echo("Angle in radians:", angle_rad);
+  EOF
 #+end_src
 
 #+RESULTS: Converting Degrees to Radians
-[[file:./demo/converting_degrees_to_radians.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/converting_degrees_to_radians.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "Angle in degrees:", 45
 : ECHO: "Angle in radians:", 0.785398
 
@@ -655,25 +654,24 @@ Parameters:
 
 - ~rad~: the angle in radians
 
-#+NAME: Converting Radians to Degrees
-#+begin_src scad :file ./demo/converting_radians_to_degrees.echo :tangle ./demo/converting_radians_to_degrees.scad :results file :exports both
+#+NAME: Converting Radians to Degrees code
+#+begin_src scad :eval no :exports code
   use <extra.scad>
 
   angle_rad = 0.785398;
   angle_deg = rad_to_deg(angle_rad);
+#+end_src
 
+#+NAME: Converting Radians to Degrees
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Converting Radians to Degrees code>>
   echo("Angle in radians:", angle_rad);
   echo("Angle in degrees:", angle_deg);
+  EOF
 #+end_src
 
 #+RESULTS: Converting Radians to Degrees
-[[file:./demo/converting_radians_to_degrees.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/converting_radians_to_degrees.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "Angle in radians:", 0.785398
 : ECHO: "Angle in degrees:", 45
 
@@ -690,8 +688,8 @@ Parameters:
 
 - ~point~: Either a one-, two- or three-dimensional vector.
 
-#+NAME: One- or two-dimensional vectors into a three-dimensional vectors demo
-#+begin_src scad :file ./demo/one_or_two_dimensional_vectors_into_a_three_dimensional_vectors.echo :tangle ./demo/one_or_two_dimensional_vectors_into_a_three_dimensional_vectors.scad :results file :exports both
+#+NAME: One- or two-dimensional vectors into a three-dimensional vectors code
+#+begin_src scad :eval no :exports code
   use <extra.scad>
 
   // One-dimensional vector
@@ -703,21 +701,20 @@ Parameters:
   // Four-dimensional vector
   vec_4_dim = [-5, 9, 10, 12];
 
-  vectors = [vec_1_dim, vec_2_dim, vec_3_dim, vec_4_dim]; 
+  vectors = [vec_1_dim, vec_2_dim, vec_3_dim, vec_4_dim];
+#+end_src
 
+#+NAME: One- or two-dimensional vectors into a three-dimensional vectors
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<One- or two-dimensional vectors into a three-dimensional vectors code>>
   for (vector = vectors) {
     echo(vector, pad_to_three(vector));
   }
+  EOF
 #+end_src
 
-#+RESULTS: One- or two-dimensional vectors into a three-dimensional vectors demo
-[[file:./demo/one_or_two_dimensional_vectors_into_a_three_dimensional_vectors.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/one_or_two_dimensional_vectors_into_a_three_dimensional_vectors.echo
-#+end_src
-
-#+RESULTS:
+#+RESULTS: One- or two-dimensional vectors into a three-dimensional vectors
 : ECHO: [11], [11, 0, 0]
 : ECHO: [15, 10], [15, 10, 0]
 : ECHO: [20, -15, -10], [20, -15, -10]
@@ -736,25 +733,24 @@ Parameters:
 
 - ~point~: Either a one-, two- or three-dimensional vector.
 
-#+NAME: Calculate the unit vector
-#+begin_src scad :file ./demo/calculate_the_unit_vector.echo :tangle ./demo/calculate_the_unit_vector.scad :results file :exports both
+#+NAME: Calculate the unit vector code
+#+begin_src scad :eval no :exports code
   use <extra.scad>
 
   v = [30, 60, 90];
   unit_v = unit_vector(v);
+#+end_src
 
+#+NAME: Calculate the unit vector
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the unit vector code>>
   echo("vector", v);
   echo("unit vector", unit_v);
+  EOF
 #+end_src
 
 #+RESULTS: Calculate the unit vector
-[[file:./demo/calculate_the_unit_vector.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/calculate_the_unit_vector.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "vector", [30, 60, 90]
 : ECHO: "unit vector", [0.267261, 0.534522, 0.801784]
 
@@ -771,26 +767,25 @@ Parameters:
 
 - ~v1, v2~: are either one-, two- or three-dimensional vectors
 
-#+NAME: Calculate the vector addition
-#+begin_src scad :file ./demo/calculate_the_vector_addition.echo :tangle ./demo/calculate_the_vector_addition.scad :results file :exports both
+#+NAME: Calculate the vector addition code
+#+begin_src scad :eval no :exports code
   use <extra.scad>
 
   v1 = [3, 16, 15];
   v2 = [23, 26, 10];
 
   v = vector_addition(v1, v2);
+#+end_src
 
+#+NAME: Calculate the vector addition
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the vector addition code>>
   echo("Displacement vector", v);
+  EOF
 #+end_src
 
 #+RESULTS: Calculate the vector addition
-[[file:./demo/calculate_the_vector_addition.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/calculate_the_vector_addition.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "Displacement vector", [26, 42, 25]
 
 #+NAME: Calculate the vector addition illustration
@@ -985,7 +980,7 @@ Parameters:
 
 - ~p1, p2~: are two vector points up to three dimensions
 
-#+Name: Slope demo
+#+NAME: Slope demo
 #+begin_src scad :file ./images/fig_slope_demo.png :colorscheme Cornfield :size 400,400 :camera 10,10,0,0,0,0,300 :projection ortho :exports both
   use <extra.scad>
 
@@ -1031,8 +1026,8 @@ Parameters:
 #+RESULTS: Slope demo
 [[file:./images/fig_slope_demo.png]]
 
-#+Name: Slope and perpendicular slope demo
-#+begin_src scad :file ./demo/slope_and_perpendicular_slope.echo :tangle ./demo/slope_and_perpendicular_slope.scad :results file :exports both
+#+NAME: Slope and perpendicular slope code
+#+begin_src scad :eval no :exports code
   use <extra.scad>
 
   point1 = [2, 3];
@@ -1040,19 +1035,18 @@ Parameters:
 
   slope = slope(point1, point2);
   perpendicular_slope = perpendicular_slope(slope);
+#+end_src
 
+#+NAME: Slope and perpendicular slope
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Slope and perpendicular slope code>>
   echo("slope", slope);
   echo("perpendicular slope", perpendicular_slope);
+  EOF
 #+end_src
 
-#+RESULTS: Slope and perpendicular slope demo
-[[file:./demo/slope_and_perpendicular_slope.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/slope_and_perpendicular_slope.echo
-#+end_src
-
-#+RESULTS:
+#+RESULTS: Slope and perpendicular slope
 : ECHO: "slope", 1.38462
 : ECHO: "perpendicular slope", -0.722222
 
@@ -1105,8 +1099,8 @@ Parameters:
 ~bool_a~: A boolean value ~true~ (1) or ~false~ (0).
 ~bool_b~: A boolean value ~true~ (1) or ~false~ (0).
 
-#+NAME: Test XOR
-#+begin_src scad :file ./demo/test_xor.echo :tangle ./demo/test_xor.scad :results link :exports both
+#+NAME: Test XOR code
+#+begin_src scad :eval no :exports code
   use<extra.scad>
 
   function test_xor() = [
@@ -1115,27 +1109,26 @@ Parameters:
       [false, true, xor(false, true)],  // Expected true
       [true, true, xor(true, true)],    // Expected false
   ];
+#+end_src
 
+#+NAME: Test XOR
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Test XOR code>>
   // Print results
   for (t = test_xor()) 
       echo("A: ", t[0], " B: ", t[1], " XOR: ", t[2]);
+  EOF
 #+end_src
 
 #+RESULTS: Test XOR
-[[file:./demo/test_xor.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/test_xor.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "A: ", true, " B: ", true, " XOR: ", false
 : ECHO: "A: ", true, " B: ", false, " XOR: ", true
 : ECHO: "A: ", false, " B: ", true, " XOR: ", true
 : ECHO: "A: ", true, " B: ", true, " XOR: ", false
 
-#+NAME: Test reduce XOR
-#+begin_src scad :file ./demo/test_reduce_xor.echo :tangle ./demo/test_reduce_xor.scad :results file :exports both
+#+NAME: Test reduce XOR code
+#+begin_src scad :eval no :exports code
   use <extra.scad>
 
   // Example test for reduce_xor
@@ -1147,22 +1140,21 @@ Parameters:
       [ [true, false, true], false ],   // (true XOR false) XOR true = false
       [ [true, false, false], true ],   // (true XOR false) XOR false = true
   ];
+#+end_src
 
+#+NAME: Test reduce XOR
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Test reduce XOR code>>
   for (test = test_reduce_xor()) {
       result = reduce_xor(test[0]);
       echo("Input: ", test[0], " Expected: ", test[1], " Got: ", result);
       assert(result == test[1], "Test failed!");
-   }
+  }
+  EOF
 #+end_src
 
 #+RESULTS: Test reduce XOR
-[[file:./demo/test_reduce_xor.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/test_reduce_xor.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "Input: ", [true, true], " Expected: ", false, " Got: ", false
 : ECHO: "Input: ", [true, false], " Expected: ", true, " Got: ", true
 : ECHO: "Input: ", [false, true], " Expected: ", true, " Got: ", true
@@ -1173,8 +1165,8 @@ Parameters:
 ** Conversion functions
 *** Integer to binary conversion
 
-#+NAME: Integer to binary
-#+begin_src scad :file ./demo/test_integer_to_binary.echo :tangle ./demo/test_integer_to_binary.scad :results file :exports both
+#+NAME: Integer to binary code
+#+begin_src scad :eval no :exports code
   use <extra.scad>;
 
   // Test cases for integer to binary conversion
@@ -1186,23 +1178,22 @@ Parameters:
       [15, "1111"],
       [8, "1000"]
   ];
+#+end_src
 
+#+NAME: Integer to binary
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Integer to binary code>>
   // Execute tests
   for (test = test_integer_to_binary()) {
       result = integer_to_binary(test[0]);
       echo("Input: ", test[0], " Expected: ", test[1], " Got: ", result);
       assert(result == test[1], "Test failed!");
-   }
+  }
+  EOF
 #+end_src
 
 #+RESULTS: Integer to binary
-[[file:./demo/test_integer_to_binary.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/test_integer_to_binary.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "Input: ", 5, " Expected: ", "101", " Got: ", "101"
 : ECHO: "Input: ", 10, " Expected: ", "1010", " Got: ", "1010"
 : ECHO: "Input: ", 0, " Expected: ", "0", " Got: ", "0"
@@ -1211,8 +1202,8 @@ Parameters:
 
 *** Binary to integer conversion
 
-#+NAME: Binary to integer
-#+begin_src scad :file ./demo/test_binary_to_integer.echo :tangle ./demo/test_binary_to_integer.scad :results file :exports both
+#+NAME: Binary to integer code
+#+begin_src scad :eval no :exports code
   use <extra.scad>;
 
   // Test cases for binary to decimal conversion
@@ -1224,23 +1215,22 @@ Parameters:
       ["1111", 15],
       ["1000", 8]
   ];
+#+end_src
 
+#+NAME: Binary to integer
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Binary to integer code>>
   // Execute tests
   for (test = test_binary_to_integer()) {
       result = binary_to_integer(test[0]);
       echo("Input: ", test[0], " Expected: ", test[1], " Got: ", result);
       assert(result == test[1], "Test failed!");
-   }
+  }
+  EOF
 #+end_src
 
 #+RESULTS: Binary to integer
-[[file:./demo/test_binary_to_integer.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/test_binary_to_integer.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "Input: ", "101", " Expected: ", 5, " Got: ", 5
 : ECHO: "Input: ", "1010", " Expected: ", 10, " Got: ", 10
 : ECHO: "Input: ", "0", " Expected: ", 0, " Got: ", 0
@@ -1249,8 +1239,8 @@ Parameters:
 
 *** String to number comversion
 
-#+NAME: String to number
-#+begin_src scad :file ./demo/test_to_number.echo :tangle ./demo/test_to_number.scad :results file :exports both
+#+NAME: String to number code
+#+begin_src scad :eval no :exports code
   use <extra.scad>;
 
   // Example test cases for the to_number function
@@ -1262,22 +1252,21 @@ Parameters:
       "-001234",   // Negative with leading zeros
       "987654321"  // Large number
   ];
+#+end_src
 
+#+NAME: String to number
+#+begin_src bash :results output :exports results :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<String to number code>>
   // Test the to_number function with each case
   for (tc = test_cases) {
       result = to_number(tc);
       echo(str("Input: ", tc, " Result: ", result));  // Output the input and result
-   }
+  }
+  EOF
 #+end_src
 
 #+RESULTS: String to number
-[[file:./demo/test_to_number.echo]]
-
-#+begin_src bash :results output :exports both
-  cat ./demo/test_to_number.echo
-#+end_src
-
-#+RESULTS:
 : ECHO: "Input: 12345 Result: 12345"
 : ECHO: "Input: -98765 Result: -98765"
 : ECHO: "Input: 0 Result: 0"

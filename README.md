@@ -9,6 +9,14 @@ If you are looking for the official OpenSCAD git repository, please visit
 ---
 
 # libraries
+## extra.scad
+
+Description: OpenSCAD Reusable Modules and Function Library
+
+Updated: 2026-12-18T17:15:16+01:00 (uncommitted)
+
+[Project Directory](./libraries/extra)
+
 ## ikea_skadis.scad
 
 Description: Generates Ikea Skådis pegboard accessories
@@ -48,14 +56,6 @@ Description: OpenSCAD modules for designing Apple AirTag-compatible accessories
 Updated: 2025-05-04T20:01:19+02:00 (d2a32f1 Added Apple AirTag utility and accessories.)
 
 [Project Directory](./libraries/apple_airtag_accessories)
-
-## extra.scad
-
-Description: OpenSCAD Reusable Modules and Function Library
-
-Updated: 2025-05-04T20:01:19+02:00 (d2a32f1 Added Apple AirTag utility and accessories.)
-
-[Project Directory](./libraries/extra)
 
 ## knurled_knob.scad
 
