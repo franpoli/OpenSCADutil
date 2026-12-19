@@ -637,7 +637,7 @@ Parameters:
 * Functions
 ** Degrees to radians
 
-Function to convert degrees to radians.
+Function to convert degrees to radians: $\mathrm{rad} = \mathrm{deg}\cdot\dfrac{\pi}{180}$.
 
 #+NAME: Convert degres to radians
 #+begin_src scad :eval no
@@ -671,7 +671,7 @@ Parameters:
 
 ** Radians to degrees
 
-Function to convert radians to degrees.
+Function to convert radians to degrees: $\mathrm{deg} = \mathrm{rad}\cdot\frac{180}{\pi}$.
 
 #+NAME: Convert radians to degrees
 #+begin_src scad :eval no
@@ -705,7 +705,7 @@ Parameters:
 
 ** Compute radius at angle
 
-Function to compute the radius of a sinusoidal circle at a given angle: ~radius + amplitude * sin(frequency * angle)~. Used by ~sinusoidal_circle~. The angle is in degrees.
+Function to compute the radius of a sinusoidal circle at a given angle: $r(\theta) = \mathrm{radius} + \mathrm{amplitude}\cdot\sin(\mathrm{frequency}\cdot\theta)$, with $\theta$ in degrees (OpenSCAD's ~sin~ takes degrees). Used by ~sinusoidal_circle~.
 
 #+NAME: Compute radius at angle
 #+begin_src scad :eval no
@@ -795,7 +795,7 @@ Parameters:
 
 ** Unit vector
 
-The unit vector (also called normalized vector) is the vector of size one that goes in the same direction as the original vector.  
+The unit vector (also called normalized vector) is the vector of size one that goes in the same direction as the original vector: $\hat{v} = \dfrac{\vec{v}}{\lVert\vec{v}\rVert}$. Unlike ~directional_vector~, the zero vector is guarded here and returns ~[0, 0, 0]~.
 
 #+NAME: Norm function
 #+begin_src scad :eval no
@@ -829,7 +829,7 @@ Parameters:
 
 ** Vector addition
 
-Function to add vectors
+Function to add vectors: $\vec{s} = \vec{u} + \vec{v}$ element-wise.
 
 #+NAME: Vector addition
 #+begin_src scad :eval no
@@ -918,7 +918,7 @@ Parameters:
 
 ** Vector displacement
 
-Function to compute the displacement vector between two points, i.e. the vector going from ~v1~ to ~v2~ (~v2 - v1~), with both vectors padded to three dimensions.
+Function to compute the displacement vector between two points, i.e. the vector going from ~v1~ to ~v2~, with both vectors padded to three dimensions: $\vec{d} = \vec{v}_2 - \vec{v}_1$ element-wise.
 
 #+NAME: Vector displacement
 #+begin_src scad :eval no
@@ -956,7 +956,7 @@ Parameters:
 
 ** Vector point
 
-Function to compute a new two-dimensional point by adding a distance vector to an existing point (~point1 + distance_vector~).
+Function to compute a new two-dimensional point by adding a distance vector to an existing point: $\vec{p}_2 = \vec{p}_1 + \vec{d}$.
 
 #+NAME: Vector point
 #+begin_src scad :eval no
@@ -995,7 +995,7 @@ Parameters:
 
 ** Perpendicular vector
 
-Function to compute a vector perpendicular to ~v~ in the XY plane (rotated 90° counterclockwise). The result is three-dimensional with a zero Z component.
+Function to compute a vector perpendicular to ~v~ in the XY plane (rotated 90° counterclockwise). The result is three-dimensional with a zero Z component: $\vec{v}_\perp = [-v_y,\, v_x,\, 0]$.
 
 #+NAME: Perpendicular vector
 #+begin_src scad :eval no
@@ -1032,7 +1032,7 @@ Parameters:
 
 ** Perpendicular intersection
 
-Function to find the intersection point of a line defined by a point and a slope, with the line of perpendicular slope passing through a second point.
+Function to find the intersection point of a line defined by a point and a slope, with the line of perpendicular slope ($m_2 = -1/m_1$) passing through a second point — same system as the lines intersection above.
 
 #+NAME: Perpendicular intersection
 #+begin_src scad :eval no
@@ -1073,7 +1073,7 @@ Parameters:
 
 ** Directional vector
 
-Function to compute the directional (unit) vector of ~v~, i.e. ~v~ scaled to length one. Note that, unlike ~unit_vector~, it does not guard against the zero vector: ~directional_vector([0, 0])~ yields ~[nan, nan]~.
+Function to compute the directional (unit) vector of ~v~: $\hat{v} = \vec{v}/\lVert\vec{v}\rVert$. Unlike ~unit_vector~, it does not guard against the zero vector: ~directional_vector([0, 0])~ yields ~[nan, nan]~.
 
 #+NAME: Directional vector
 #+begin_src scad :eval no
@@ -1111,6 +1111,8 @@ Parameters:
 ** Parallel vector
 
 Function that returns the two endpoints of the line parallel to the line through ~point1~ and ~point2~, offset by ~distance~ (a negative ~distance~ offsets to the other side). Two-dimensional only.
+
+The composition chain: $\vec{d} \to \hat{d} \to \vec{d}_\perp \to \vec{p} + \mathrm{distance}\cdot\vec{d}_\perp$
 
 #+NAME: Parallel vector
 #+begin_src scad :eval no
@@ -1190,7 +1192,7 @@ Parameters:
 
 ** Accumulate sum
 
-Helper function that sums an array by tail recursion; call it as ~accumulate_sum(arr, 0, 0)~. Used e.g. by ~binary_to_integer~ and ~to_number~ to add up place-value contributions.
+Helper function that sums an array by tail recursion; call it as ~accumulate_sum(arr, 0, 0)~. Used e.g. by ~binary_to_integer~ and ~to_number~ to add up place-value contributions: $n = \sum_{i} d_i\, 2^{k-1-i}$ (base 2 or 10)
 
 #+NAME: Accumulate sum
 #+begin_src scad :eval no
@@ -1229,7 +1231,7 @@ Parameters:
 
 ** Dot product
 
-The dot product (or scalar product)
+The dot product (or scalar product): $\vec{a}\cdot\vec{b} = \sum_{i=1}^{3} a_i b_i$.
 
 #+NAME: Dot product
 #+begin_src scad :eval no
@@ -1353,7 +1355,7 @@ Parameters:
 
 ** The slope function
 
-Calculate the slope between two points
+Calculate the slope between two points: $m = \dfrac{y_2-y_1}{x_2-x_1}$, and $m_\perp = -\dfrac{1}{m}$.
 
 #+NAME: Slope function
 #+begin_src scad :eval no
@@ -1436,7 +1438,9 @@ Parameters:
 
 ** Lines intersection
 
-Function to find the intersection point of two lines
+Function to find the intersection point of the two lines $y = m_1 x + b_1$ and $y = m_2 x + b_2$:
+
+$$x = \frac{b_2 - b_1}{m_1 - m_2}, \quad y = m_1 x + b_1$$
 
 #+NAME: Lines intersection
 #+begin_src scad :eval no
