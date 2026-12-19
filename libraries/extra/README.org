@@ -505,6 +505,34 @@ Parameters:
 #+RESULTS: Vector demo
 [[file:./images/fig_vector_demo.png]]
 
+** Draw point
+
+Draw a point (a small sphere) at the given position, optionally rendered as a cross highlight.
+
+#+NAME: Draw a point
+#+begin_src scad :eval no
+  draw_point(point, cross = false, factor = multiplication_factor);
+#+end_src
+
+Parameters:
+
+- ~point~: the position of the point ~[x, y, z]~
+- ~cross~: optional, draw a cross at the point instead of a sphere
+- ~factor~: optional multiplication factor for the point size (default ~multiplication_factor~)
+
+#+NAME: Point demo
+#+begin_src scad :file ./images/fig_draw_point_demo.png :colorscheme Cornfield :size 400,400 :projection ortho :exports both
+  use <extra.scad>
+
+  // Points of different sizes and styles
+  color("Red") draw_point([5, 5, 0]);
+  color("Green") draw_point([15, 10, 0], cross = true, factor = 8);
+  color("Blue") draw_point([-5, 12, 0], factor = 4);
+#+end_src
+
+#+RESULTS: Point demo
+[[file:./images/fig_draw_point_demo.png]]
+
 ** Draw parallelepiped
 
 Draw parallelepiped built by two vectors.
@@ -675,6 +703,51 @@ Parameters:
 : ECHO: "Angle in radians:", 0.785398
 : ECHO: "Angle in degrees:", 45
 
+** Compute radius at angle
+
+Function to compute the radius of a sinusoidal circle at a given angle: ~radius + amplitude * sin(frequency * angle)~. Used by ~sinusoidal_circle~. The angle is in degrees.
+
+#+NAME: Compute radius at angle
+#+begin_src scad :eval no
+  compute_radius_at_angle(radius, amplitude, frequency, angle);
+#+end_src
+
+Parameters:
+
+- ~radius~: base radius of the circle
+- ~amplitude~: height of the sinusoidal waves
+- ~frequency~: number of waves around the circle
+- ~angle~: angle in degrees at which to evaluate the radius
+
+#+NAME: Calculate the radius at angle code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  // Same parameters as the Sinusoidal Circle demo: one wave every 36 degrees
+  radius = 30;
+  amplitude = 3;
+  frequency = 10;
+
+  angles = [0, 9, 18, 27, 36];
+#+end_src
+
+#+NAME: Calculate the radius at angle
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the radius at angle code>>
+  for (angle = angles)
+    echo(str("angle ", angle, " deg -> radius ",
+             compute_radius_at_angle(radius, amplitude, frequency, angle)));
+  EOF
+#+end_src
+
+#+RESULTS: Calculate the radius at angle
+: ECHO: "angle 0 deg -> radius 30"
+: ECHO: "angle 9 deg -> radius 33"
+: ECHO: "angle 18 deg -> radius 30"
+: ECHO: "angle 27 deg -> radius 27"
+: ECHO: "angle 36 deg -> radius 30"
+
 ** Pad to three
 
 Function that transforms a one- or two-dimensional vector into a three-dimensional vector.
@@ -842,6 +915,317 @@ Parameters:
 
 #+RESULTS: Vector substraction example by adding negative v2 to v1
 [[file:./images/fig_vector_substraction_example.png]]
+
+** Vector displacement
+
+Function to compute the displacement vector between two points, i.e. the vector going from ~v1~ to ~v2~ (~v2 - v1~), with both vectors padded to three dimensions.
+
+#+NAME: Vector displacement
+#+begin_src scad :eval no
+  vector_displacement(v1, v2);
+#+end_src
+
+Parameters:
+
+- ~v1, v2~: are either one-, two- or three-dimensional vectors
+
+#+NAME: Calculate the vector displacement code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  v1 = [3, 16, 15];
+  v2 = [23, 26, 10];
+
+  displacement = vector_displacement(v1, v2);
+#+end_src
+
+#+NAME: Calculate the vector displacement
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the vector displacement code>>
+  echo("v1", v1);
+  echo("v2", v2);
+  echo("displacement", displacement);
+  EOF
+#+end_src
+
+#+RESULTS: Calculate the vector displacement
+: ECHO: "v1", [3, 16, 15]
+: ECHO: "v2", [23, 26, 10]
+: ECHO: "displacement", [20, 10, -5]
+
+** Vector point
+
+Function to compute a new two-dimensional point by adding a distance vector to an existing point (~point1 + distance_vector~).
+
+#+NAME: Vector point
+#+begin_src scad :eval no
+  vector_point(point1, distance_vector);
+#+end_src
+
+Parameters:
+
+- ~point1~: a two-dimensional point ~[x, y]~
+- ~distance_vector~: a two-dimensional vector ~[dx, dy]~
+
+#+NAME: Calculate the vector point code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  point1 = [3, 4];
+  distance_vector = [10, -2];
+
+  point2 = vector_point(point1, distance_vector);
+#+end_src
+
+#+NAME: Calculate the vector point
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the vector point code>>
+  echo("point1", point1);
+  echo("distance vector", distance_vector);
+  echo("point2", point2);
+  EOF
+#+end_src
+
+#+RESULTS: Calculate the vector point
+: ECHO: "point1", [3, 4]
+: ECHO: "distance vector", [10, -2]
+: ECHO: "point2", [13, 2]
+
+** Perpendicular vector
+
+Function to compute a vector perpendicular to ~v~ in the XY plane (rotated 90° counterclockwise). The result is three-dimensional with a zero Z component.
+
+#+NAME: Perpendicular vector
+#+begin_src scad :eval no
+  perpendicular_vector(v);
+#+end_src
+
+Parameters:
+
+- ~v~: a two-dimensional vector ~[x, y]~
+
+#+NAME: Calculate the perpendicular vector code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  v = [3, 4];
+
+  perp = perpendicular_vector(v);
+#+end_src
+
+#+NAME: Calculate the perpendicular vector
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the perpendicular vector code>>
+  echo("v", v);
+  echo("perpendicular vector", perp);
+  echo("dot(v, perp)", dot(v, perp));
+  EOF
+#+end_src
+
+#+RESULTS: Calculate the perpendicular vector
+: ECHO: "v", [3, 4]
+: ECHO: "perpendicular vector", [-4, 3, 0]
+: ECHO: "dot(v, perp)", 0
+
+** Perpendicular intersection
+
+Function to find the intersection point of a line defined by a point and a slope, with the line of perpendicular slope passing through a second point.
+
+#+NAME: Perpendicular intersection
+#+begin_src scad :eval no
+  perpendicular_intersection(point_line1, slope_line1, point_line2);
+#+end_src
+
+Parameters:
+
+- ~point_line1~: a two-dimensional point ~[x, y]~ on the first line
+- ~slope_line1~: the slope of the first line
+- ~point_line2~: a two-dimensional point ~[x, y]~ on the second line, whose slope is the perpendicular slope of ~slope_line1~
+
+#+NAME: Calculate the perpendicular intersection code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  point_line1 = [0, 0];
+  slope_line1 = 1;
+  point_line2 = [4, 0];
+
+  p = perpendicular_intersection(point_line1, slope_line1, point_line2);
+#+end_src
+
+#+NAME: Calculate the perpendicular intersection
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the perpendicular intersection code>>
+  echo("line 1 through", point_line1, "with slope", slope_line1);
+  echo("line 2 through", point_line2, "with perpendicular slope", perpendicular_slope(slope_line1));
+  echo("intersection", p);
+  EOF
+#+end_src
+
+#+RESULTS: Calculate the perpendicular intersection
+: ECHO: "line 1 through", [0, 0], "with slope", 1
+: ECHO: "line 2 through", [4, 0], "with perpendicular slope", -1
+: ECHO: "intersection", [2, 2]
+
+** Directional vector
+
+Function to compute the directional (unit) vector of ~v~, i.e. ~v~ scaled to length one. Note that, unlike ~unit_vector~, it does not guard against the zero vector: ~directional_vector([0, 0])~ yields ~[nan, nan]~.
+
+#+NAME: Directional vector
+#+begin_src scad :eval no
+  directional_vector(v);
+#+end_src
+
+Parameters:
+
+- ~v~: a one-, two- or three-dimensional vector
+
+#+NAME: Calculate the directional vector code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  v = [3, 4];
+
+  d = directional_vector(v);
+#+end_src
+
+#+NAME: Calculate the directional vector
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the directional vector code>>
+  echo("v", v);
+  echo("directional vector", d);
+  echo("norm check", norm(d));
+  EOF
+#+end_src
+
+#+RESULTS: Calculate the directional vector
+: ECHO: "v", [3, 4]
+: ECHO: "directional vector", [0.6, 0.8]
+: ECHO: "norm check", 1
+
+** Parallel vector
+
+Function that returns the two endpoints of the line parallel to the line through ~point1~ and ~point2~, offset by ~distance~ (a negative ~distance~ offsets to the other side). Two-dimensional only.
+
+#+NAME: Parallel vector
+#+begin_src scad :eval no
+  parallel_vector(point1, point2, distance);
+#+end_src
+
+Parameters:
+
+- ~point1, point2~: two-dimensional points ~[x, y]~ defining the reference line
+- ~distance~: signed offset distance from the reference line
+
+#+NAME: Calculate the parallel vector code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  point1 = [0, 0];
+  point2 = [10, 0];
+  distance = 5;
+
+  parallel = parallel_vector(point1, point2, distance);
+#+end_src
+
+#+NAME: Calculate the parallel vector
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Calculate the parallel vector code>>
+  echo("line points", point1, point2);
+  echo("distance", distance);
+  echo("parallel line points", parallel);
+  EOF
+#+end_src
+
+#+RESULTS: Calculate the parallel vector
+: ECHO: "line points", [0, 0], [10, 0]
+: ECHO: "distance", 5
+: ECHO: "parallel line points", [[0, 5], [10, 5]]
+
+** Slice
+
+Helper function that returns the sub-array of ~arr~ from index ~start~ up to but not including index ~end~ (half-open interval ~[start, end)~). Note that ~end~ must be greater than ~start~; used e.g. by ~reduce_xor~ to drop the first element.
+
+#+NAME: Slice
+#+begin_src scad :eval no
+  slice(arr, start, end);
+#+end_src
+
+Parameters:
+
+- ~arr~: the array to slice
+- ~start~: index of the first element included
+- ~end~: one past the index of the last element included
+
+#+NAME: Slice demo code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  arr = [10, 20, 30, 40, 50];
+  strings = ["a", "b", "c", "d"];
+#+end_src
+
+#+NAME: Slice demo
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Slice demo code>>
+  echo("full array", arr);
+  echo("slice(arr, 1, 4)", slice(arr, 1, 4));
+  echo("slice(arr, 1, len(arr))  // drops first element, as reduce_xor does", slice(arr, 1, len(arr)));
+  echo("slice of strings", slice(strings, 1, 3));
+  EOF
+#+end_src
+
+#+RESULTS: Slice demo
+: ECHO: "full array", [10, 20, 30, 40, 50]
+: ECHO: "slice(arr, 1, 4)", [20, 30, 40]
+: ECHO: "slice(arr, 1, len(arr))  // drops first element, as reduce_xor does", [20, 30, 40, 50]
+: ECHO: "slice of strings", ["b", "c"]
+
+** Accumulate sum
+
+Helper function that sums an array by tail recursion; call it as ~accumulate_sum(arr, 0, 0)~. Used e.g. by ~binary_to_integer~ and ~to_number~ to add up place-value contributions.
+
+#+NAME: Accumulate sum
+#+begin_src scad :eval no
+  accumulate_sum(arr, index, acc);
+#+end_src
+
+Parameters:
+
+- ~arr~: the array of numbers to sum
+- ~index~: current index (start with 0)
+- ~acc~: accumulated sum so far (start with 0)
+
+#+NAME: Accumulate sum demo code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  values = [1, 2, 3, 4, 5];
+  // Place values of the binary string "1010", as built by binary_to_integer
+  place_values = [8, 0, 2, 0];
+#+end_src
+
+#+NAME: Accumulate sum demo
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Accumulate sum demo code>>
+  echo("sum of", values, "=", accumulate_sum(values, 0, 0));
+  echo("sum of empty =", accumulate_sum([], 0, 0));
+  echo("place values", place_values, "sum =", accumulate_sum(place_values, 0, 0), "(binary 1010 -> 10)");
+  EOF
+#+end_src
+
+#+RESULTS: Accumulate sum demo
+: ECHO: "sum of", [1, 2, 3, 4, 5], "=", 15
+: ECHO: "sum of empty =", 0
+: ECHO: "place values", [8, 0, 2, 0], "sum =", 10, "(binary 1010 -> 10)"
 
 ** Dot product
 
@@ -1162,6 +1546,45 @@ Parameters:
 : ECHO: "Input: ", [true, false, true], " Expected: ", false, " Got: ", false
 : ECHO: "Input: ", [true, false, false], " Expected: ", true, " Got: ", true
 
+*** Assert valid boolean input
+
+Helper used by ~xor~ to validate its inputs: returns ~true~ for ~true~, ~false~, ~1~ or ~0~, and aborts with an assertion error (~Invalid value: ...~) for anything else. Note that the assertion aborts evaluation of the whole script.
+
+#+NAME: Assert valid boolean input
+#+begin_src scad :eval no
+  assert_valid_boolean_input(value);
+#+end_src
+
+Parameters:
+
+- ~value~: the value to validate (expected ~true~, ~false~, ~1~ or ~0~)
+
+#+NAME: Assert valid boolean input demo code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  values = [true, false, 1, 0];
+#+end_src
+
+#+NAME: Assert valid boolean input demo
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Assert valid boolean input demo code>>
+  for (v = values)
+    echo("assert_valid_boolean_input(", v, ") =", assert_valid_boolean_input(v));
+
+  // xor relies on the guard for its inputs
+  echo("xor sanity: xor(true, 0) =", xor(true, 0), " xor(1, 1) =", xor(1, 1));
+  EOF
+#+end_src
+
+#+RESULTS: Assert valid boolean input demo
+: ECHO: "assert_valid_boolean_input(", true, ") =", true
+: ECHO: "assert_valid_boolean_input(", false, ") =", true
+: ECHO: "assert_valid_boolean_input(", 1, ") =", true
+: ECHO: "assert_valid_boolean_input(", 0, ") =", true
+: ECHO: "xor sanity: xor(true, 0) =", true, " xor(1, 1) =", false
+
 ** Conversion functions
 *** Integer to binary conversion
 
@@ -1199,6 +1622,48 @@ Parameters:
 : ECHO: "Input: ", 0, " Expected: ", "0", " Got: ", "0"
 : ECHO: "Input: ", 15, " Expected: ", "1111", " Got: ", "1111"
 : ECHO: "Input: ", 8, " Expected: ", "1000", " Got: ", "1000"
+
+*** Reverse binary
+
+Helper that converts an integer to its binary string representation by recursion; call it as ~reverse_binary(value)~ (the ~result~ argument defaults to ~""~ and is used internally). This is what ~integer_to_binary~ delegates to for non-zero values.
+
+#+NAME: Reverse binary
+#+begin_src scad :eval no
+  reverse_binary(value, result = "");
+#+end_src
+
+Parameters:
+
+- ~value~: the non-negative integer to convert
+- ~result~: accumulator for the recursion (default ~""~)
+
+#+NAME: Reverse binary demo code
+#+begin_src scad :eval no :exports code
+  use <extra.scad>
+
+  values = [0, 5, 10, 255];
+#+end_src
+
+#+NAME: Reverse binary demo
+#+begin_src bash :results output :exports both :noweb yes
+  openscad -o - --export-format echo - <<'EOF'
+  <<Reverse binary demo code>>
+  for (v = values) {
+    echo("reverse_binary(", v, ") =", reverse_binary(v));
+    echo("integer_to_binary(", v, ") =", integer_to_binary(v));
+  }
+  EOF
+#+end_src
+
+#+RESULTS: Reverse binary demo
+: ECHO: "reverse_binary(", 0, ") =", "0"
+: ECHO: "integer_to_binary(", 0, ") =", "0"
+: ECHO: "reverse_binary(", 5, ") =", "101"
+: ECHO: "integer_to_binary(", 5, ") =", "101"
+: ECHO: "reverse_binary(", 10, ") =", "1010"
+: ECHO: "integer_to_binary(", 10, ") =", "1010"
+: ECHO: "reverse_binary(", 255, ") =", "11111111"
+: ECHO: "integer_to_binary(", 255, ") =", "11111111"
 
 *** Binary to integer conversion
 
