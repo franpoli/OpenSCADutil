@@ -83,7 +83,7 @@ Parameters:
   #+RESULTS: Isosceles trapezium demo
   [[file:./images/fig_isosceles_trapezium_demo.png]]
 
-** Isoscele trapezium
+** Rectangle trapezium
 
 Create a rectangle trapezium with optional centering
 
@@ -129,7 +129,7 @@ The module accepts either short (~l~, ~w~) or long (~length~, ~width~) parameter
 
 Examples:
 
-#+begin_src scad scad :file ./images/fig_eclipse_demo.png :colorscheme Cornfield :size 400,400 :exports both
+#+begin_src scad :file ./images/fig_eclipse_demo.png :colorscheme Cornfield :size 400,400 :exports both
   use <extra.scad>
 
   ellipse(length = 10, width = 5);
@@ -539,7 +539,7 @@ Parameters:
 [[file:./images/fig_draw_parallelepiped_demo.png]]
 
 #+NAME: Parallelepiped cross animation
-#+begin_src scad :exports code
+#+begin_src scad :exports code :eval no
   use <extra.scad>
 
   // Origin
@@ -814,7 +814,7 @@ Parameters:
 [[file:./images/fig_calculate_the_vector_addition.png]]
 
 #+NAME: Vector substraction example by adding negative v2 to v1
-#+begin_src scad :file ./images/fig_vector_substraction_example.png :colorscheme Cornfield :size 400,400 :projection ortho :exports :exports both
+#+begin_src scad :file ./images/fig_vector_substraction_example.png :colorscheme Cornfield :size 400,400 :projection ortho :exports both
   use <extra.scad>
 
   // Defining the tip of two vectors
